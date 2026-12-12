@@ -1,203 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<title>Kaka Tea Stall — Secure Payment</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#651d09">
+<meta name="description" content="Kaka Tea Stall payment page. Review your bill and pay using UPI or QR code.">
+<title>Kaka Tea Stall | Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-body{
- margin:0;
- font-family:'Poppins',sans-serif;
- background:#fff6ed;
- color:#222;
-}
-
-/* ===== HEADER ===== */
-.top-header{
- background:linear-gradient(135deg,#3e0000,#8b0000,#d97706);
- color:white;
- padding:18px;
- text-align:center;
- font-size:22px;
- font-weight:700;
- letter-spacing:0.5px;
- box-shadow:0 6px 15px rgba(0,0,0,0.25);
-}
-
-/* ===== PAGE WRAP ===== */
-.page-wrap{
- padding:22px;
- text-align:center;
-}
-
-/* ===== CARD ===== */
-.pay-card{
- background:white;
- border-radius:22px;
- padding:24px;
- box-shadow:0 8px 20px rgba(0,0,0,0.15);
-}
-
-/* ===== LOGO ===== */
-.pay-logo{
- width:70px;
- height:70px;
- border-radius:16px;
- background:#ffb300;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- font-size:30px;
- font-weight:bold;
- margin-bottom:10px;
- box-shadow:0 4px 12px rgba(0,0,0,0.35);
-}
-
-/* ===== TEXT ===== */
-.pay-title{
- font-size:20px;
- font-weight:700;
- color:#7b0000;
-}
-
-.pay-sub{
- font-size:13px;
- color:#666;
- margin-top:4px;
-}
-
-.line{
- border-top:1px dashed #aaa;
- margin:14px 0;
-}
-
-/* ===== BILL DETAILS ===== */
-.bill-info{
- font-size:15px;
- line-height:1.9;
-}
-
-/* ===== BUTTON ===== */
-.primary-btn{
- background:linear-gradient(135deg,#ffd36a,#ffb300);
- border:none;
- padding:13px 24px;
- border-radius:30px;
- font-weight:700;
- font-size:15px;
- margin-top:12px;
- box-shadow:0 4px 10px rgba(0,0,0,0.30);
-}
-
-.primary-btn:active{
- transform:scale(0.97);
-}
-
-/* ===== HOME BUTTON ===== */
-.home-btn{
- background:#7b0000;
- color:white;
- padding:12px 24px;
- border-radius:30px;
- text-decoration:none;
- display:inline-block;
- margin-top:14px;
- font-weight:600;
- box-shadow:0 4px 10px rgba(0,0,0,0.30);
-}
-
-/* ===== NOTE ===== */
-.footer-note{
- font-size:12px;
- color:#666;
- margin-top:14px;
- line-height:1.6;
-}
+:root{color-scheme:light;--bg:#fff9f3;--paper:#fff;--ink:#281710;--muted:#76665e;--brand:#651d09;--brand2:#a94712;--gold:#f4bd54;--green:#168451;--red:#b42318;--line:#efdfd4;--shadow:0 18px 55px rgba(74,29,12,.11)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 0%,#ffedcf 0,transparent 30%),linear-gradient(145deg,#fffaf5,#f6eee7);font-family:Manrope,system-ui,sans-serif;color:var(--ink)}
+button,a{font:inherit}a{color:inherit;text-decoration:none}.topbar{padding:12px 16px;text-align:center;color:#fff;background:linear-gradient(110deg,#2b0900,var(--brand),var(--brand2));font-size:.76rem;font-weight:800;letter-spacing:.09em}
+.shell{width:min(100% - 28px,960px);margin:22px auto 40px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:20px;align-items:start}.card{background:rgba(255,255,255,.97);border:1px solid rgba(101,29,9,.09);border-radius:23px;box-shadow:var(--shadow);overflow:hidden}
+.hero{text-align:center;padding:23px 18px 18px;background:linear-gradient(180deg,#fff1d9,#fff)}.logo{width:62px;height:62px;margin:0 auto 9px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7b5,#efb64d);font-size:2rem}.brand{margin:0;color:var(--brand);font-size:1rem;font-weight:800}.title{margin:12px 0 7px;font:700 clamp(2rem,5vw,2.7rem)/1.05 'Playfair Display',serif;color:#341208}.subtitle{margin:0;color:var(--muted);font-size:.84rem;font-weight:600}
+.content,.summary{padding:19px}.status{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 15px;color:#8b6417;font-size:.78rem;font-weight:800}.dot{width:9px;height:9px;border-radius:50%;background:#e6a52b;box-shadow:0 0 0 5px #e6a52b20}
+.details{display:grid;gap:8px}.detail{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdfa}.detail span:first-child{color:var(--muted);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.detail strong{text-align:right;overflow-wrap:anywhere;font-size:.84rem}
+.amount{margin-top:14px;padding:18px;border-radius:16px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}.amount small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.amount strong{display:block;margin-top:6px;font-size:clamp(2rem,7vw,2.8rem);line-height:1.1}
+.qr{margin-top:15px;padding:15px;border:1px dashed #d8b77f;border-radius:17px;text-align:center;background:#fffaf2}.qr h2{margin:0;color:#341208;font-size:1rem}.qr img{display:block;width:min(220px,68vw);height:auto;margin:12px auto 8px;border-radius:9px;background:#fff}.qr p{margin:0;color:var(--muted);font-size:.76rem;font-weight:600}.upi-line{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--brand);font-size:.85rem;font-weight:800}.copy{border:1px solid var(--line);border-radius:99px;padding:6px 11px;background:#fff;color:var(--brand);font-size:.72rem;font-weight:800;cursor:pointer}
+.actions{display:grid;gap:9px;margin-top:15px}.btn{width:100%;min-height:47px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 15px;border:0;border-radius:13px;font-weight:800;cursor:pointer;text-align:center}.primary{background:linear-gradient(135deg,#ffdc8c,var(--gold));color:#351606}.success{background:linear-gradient(135deg,#1da66b,var(--green));color:#fff}.secondary{background:#fff;color:var(--brand);border:1px solid var(--line)}.btn:disabled{opacity:.48;cursor:not-allowed}
+.note{margin-top:14px;padding:11px 12px;border-radius:12px;background:#fff8e8;border:1px solid #f1dfb6;color:#79500b;font-size:.76rem;font-weight:700;line-height:1.55}.foot{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.74rem;line-height:1.7}.foot a{color:var(--brand);font-weight:800}
+.summary h2{margin:0 0 13px;font-size:1.3rem}.order-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}.order-item{display:flex;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:.82rem}.order-item .name{font-weight:800;overflow-wrap:anywhere}.order-item .price{white-space:nowrap;color:var(--brand);font-weight:800}.empty{padding:13px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:.8rem;line-height:1.5}.total{display:flex;justify-content:space-between;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid var(--line);font-weight:800}.total strong{color:var(--brand);font-size:1.2rem}.secure{margin-top:16px;padding:12px;border-radius:12px;background:#f0faf4;color:#17633f;font-size:.75rem;font-weight:700;line-height:1.55}
+.back{display:block;width:fit-content;margin:17px auto 0;color:var(--brand);font-weight:800;font-size:.84rem}.toast{position:fixed;left:50%;bottom:18px;z-index:10;max-width:calc(100% - 30px);padding:11px 15px;border-radius:11px;background:#21140f;color:#fff;font-size:.8rem;font-weight:700;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.error{padding:13px;border:1px solid #f0c8c4;border-radius:12px;background:#fff4f2;color:var(--red);font-size:.82rem;font-weight:700;line-height:1.5}.hidden{display:none!important}
+@media(max-width:760px){.shell{margin:15px auto 28px}.layout{grid-template-columns:1fr;gap:14px}.summary{order:2}.content,.summary{padding:16px}.hero{padding:20px 15px 17px}.detail{padding:10px}.detail strong{max-width:62%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{background:#fff}.topbar,.actions,.qr,.back,.toast{display:none!important}.shell{width:100%;margin:0}.layout{display:block}.card{box-shadow:none;border:1px solid #ddd;margin-bottom:12px;break-inside:avoid}.summary{margin-top:12px}}
 </style>
 </head>
-
 <body>
+<div class="topbar">KAKA TEA STALL · DIGITAL PAYMENT</div>
+<main class="shell">
+  <div class="layout">
+    <section class="card" aria-label="Payment details">
+      <header class="hero">
+        <div class="logo" aria-hidden="true">☕</div>
+        <p class="brand">Kaka Tea Stall</p>
+        <h1 class="title">Pay Your Bill</h1>
+        <p class="subtitle">Apna bill check karein aur UPI se payment karein</p>
+      </header>
+      <div class="content">
+        <div id="status" class="status"><span class="dot"></span><span>Payment pending · UPI ready</span></div>
+        <div id="invalidBox" class="error hidden" role="alert"></div>
+        <div class="details">
+          <div class="detail"><span>Bill Number</span><strong id="billNo">—</strong></div>
+          <div class="detail"><span>Order Type</span><strong id="orderType">Tea & Meal</strong></div>
+          <div class="detail"><span>Payment Method</span><strong>UPI / QR Code</strong></div>
+        </div>
+        <div class="amount"><small>Total payable</small><strong id="amountValue">₹0.00</strong></div>
+        <div class="qr" id="qrSection">
+          <h2>Scan & Pay</h2>
+          <img id="qrCode" alt="Payment QR code" width="220" height="220">
+          <p>Google Pay · PhonePe · Paytm · BHIM</p>
+          <div class="upi-line">UPI ID: <span id="upiText">8401875642@axl</span><button class="copy" id="copyBtn" type="button">Copy UPI ID</button></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="payBtn" type="button">💳 UPI App se Pay Karein</button>
+          <a class="btn success" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">📲 WhatsApp par bill bhejein</a>
+          <a class="btn secondary" id="uploadLink" href="https://forms.gle/ntDaekagEsrvXo7H7" target="_blank" rel="noopener noreferrer">📤 Payment Screenshot Upload</a>
+          <button class="btn secondary" id="printBtn" type="button">🧾 Receipt / Print</button>
+        </div>
+        <div class="note">Payment karne ke baad screenshot upload karein. Sirf UPI app khulne se payment successful confirm nahi hota. Shop se payment verify karwana zaroori hai.</div>
+        <p class="foot">Payment help: <a href="tel:+918401875642">+91 84018 75642</a><br>Kaka Tea Stall · Ahmedabad</p>
+      </div>
+    </section>
 
-<!-- HEADER -->
-<div class="top-header">
-☕ Kaka Tea Stall — Payment Page
-</div>
-
-<!-- CONTENT -->
-<div class="page-wrap">
- <div class="pay-card">
-
-   <div class="pay-logo">☕</div>
-
-   <div class="pay-title">Secure Digital Payment</div>
-   <div class="pay-sub">Pay easily using any UPI App</div>
-
-   <div class="line"></div>
-
-   <div class="bill-info">
-     <div><b>Bill Number:</b> <span id="billNo">Loading...</span></div>
-     <div><b>Total Amount:</b> ₹ <span id="billAmt">0</span></div>
-   </div>
-
-   <div class="line"></div>
-
-   <!-- DIRECT UPI BUTTON -->
-   <button class="primary-btn" onclick="openUPI()">
-     💳 Open UPI App & Pay Now
-   </button>
-
-   <div class="footer-note">
-     ⚠️ Payment complete hone ke baad<br>
-     Screenshot upload karna zaruri hai.
-   </div>
-
-   <!-- ✅ PREMIUM SCREENSHOT UPLOAD BUTTON -->
-   <a href="https://forms.gle/ntDaekagEsrvXo7H7" target="_blank">
-     <button class="primary-btn">
-       📤 Upload Payment Screenshot
-     </button>
-   </a>
-
-   <!-- HOME BUTTON -->
-   <a href="index.html" class="home-btn">🏠 Back to Home</a>
-
-
- </div>
-</div>
+    <aside class="card summary" aria-label="Order summary">
+      <h2>Order Summary</h2>
+      <ul class="order-list" id="orderList"><li class="empty">Order items load ho rahe hain.</li></ul>
+      <div class="total"><span>Total Amount</span><strong id="summaryTotal">₹0.00</strong></div>
+      <div class="secure">🔒 Payment details ko pay karne se pehle dhyan se check karein. Apna UPI PIN kisi ke saath share na karein.</div>
+    </aside>
+  </div>
+  <a class="back" href="main.html">← Order page par wapas jaayein</a>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ===== READ URL PARAMETERS ===== */
-let params = new URLSearchParams(window.location.search);
-let bill = params.get("bill");
-let amt  = params.get("amt");
+(() => {
+'use strict';
+const UPI_ID = '8401875642@axl';
+const MERCHANT_NAME = 'KakaTeaStall';
+const WHATSAPP_NUMBER = '918401875642';
+const SCREENSHOT_FORM = 'https://forms.gle/ntDaekagEsrvXo7H7';
+const params = new URLSearchParams(location.search);
+const bill = (params.get('bill') || '').trim();
+const rawAmount = params.get('amt');
+const amount = rawAmount !== null && rawAmount.trim() !== '' ? Number(rawAmount) : NaN;
+const orderType = (params.get('type') || 'Tea & Meal').trim().slice(0,80) || 'Tea & Meal';
+const $ = id => document.getElementById(id);
+const money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+let payUri = '';
+let toastTimer;
 
-/* ===== SHOW DETAILS ===== */
-document.getElementById("billNo").innerText = bill ? bill : "Not Found";
-document.getElementById("billAmt").innerText = amt ? amt : "0";
-
-/* ===== BUILD UPI LINK ===== */
-let upiLink = "";
-
-if(bill && amt){
- upiLink = "upi://pay?pa=paytmqr6z5isw@ptys"+
-           "&pn=KakaTeaStall"+
-           "&am="+amt+
-           "&cu=INR"+
-           "&tn=Bill-"+bill;
+function notify(message){
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'),2600);
+}
+function loadItems(){
+  const encoded = params.get('items');
+  if(!encoded) return [];
+  try{
+    const parsed = JSON.parse(encoded);
+    if(!Array.isArray(parsed)) return [];
+    return parsed.slice(0,60).map(item => {
+      const name = String(item?.name ?? '').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,100);
+      const price = Number(item?.price);
+      const qty = Number(item?.qty ?? item?.quantity ?? 1);
+      if(!name || !Number.isFinite(price) || price < 0 || !Number.isFinite(qty) || qty <= 0) return null;
+      return {name,price,qty:Math.min(Math.floor(qty),999)};
+    }).filter(Boolean);
+  }catch(e){return [];}
+}
+function renderItems(items){
+  const list = $('orderList');
+  list.replaceChildren();
+  if(!items.length){
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Item-wise details link mein nahi aaye. Bill number aur total amount verify karein.';
+    list.append(li);
+    return;
+  }
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'order-item';
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = item.name + (item.qty > 1 ? ' × '+item.qty : '');
+    const price = document.createElement('span');
+    price.className = 'price';
+    price.textContent = money.format(item.price * item.qty);
+    li.append(name,price);
+    list.append(li);
+  });
+}
+function disablePayment(message){
+  $('invalidBox').textContent = message;
+  $('invalidBox').classList.remove('hidden');
+  $('status').textContent = '● Payment link needs attention';
+  $('payBtn').disabled = true;
+  $('qrSection').classList.add('hidden');
+  $('whatsappLink').classList.add('hidden');
 }
 
-/* ===== OPEN UPI ===== */
-function openUPI(){
- if(upiLink!=""){
-   location.href = upiLink;
- }else{
-   alert("Invalid Payment Link");
- }
+$('billNo').textContent = bill || 'Bill number missing';
+$('orderType').textContent = orderType;
+$('upiText').textContent = UPI_ID;
+$('uploadLink').href = SCREENSHOT_FORM;
+$('amountValue').textContent = Number.isFinite(amount) && amount > 0 ? money.format(amount) : '₹0.00';
+$('summaryTotal').textContent = Number.isFinite(amount) && amount > 0 ? money.format(amount) : '₹0.00';
+renderItems(loadItems());
+
+const validBill = /^[A-Za-z0-9_-]{3,60}$/.test(bill);
+const validAmount = Number.isFinite(amount) && amount > 0 && amount <= 1000000 &&
+  Math.abs(amount*100 - Math.round(amount*100)) < 1e-7;
+
+if(!validBill || !validAmount){
+  disablePayment(!validBill
+    ? 'Bill number missing ya invalid hai. Kripya order page se naya payment link banwayein.'
+    : 'Amount missing ya invalid hai. Order page se dobara bill banwayein.');
+  $('whatsappLink').classList.remove('hidden');
+  $('whatsappLink').href = 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(
+    'Namaste Kaka Tea Stall, mera payment link invalid aa raha hai. Bill: '+(bill || 'Not available')
+  );
+  return;
 }
+
+const upiParams = new URLSearchParams({
+  pa:UPI_ID,pn:MERCHANT_NAME,am:amount.toFixed(2),cu:'INR',tn:'Bill-'+bill
+});
+payUri = 'upi://pay?' + upiParams.toString();
+$('qrCode').src = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data='+encodeURIComponent(payUri);
+$('qrCode').addEventListener('error',() => {
+  $('qrCode').alt = 'QR code load nahi hua. UPI button se payment karein.';
+  $('qrCode').style.display = 'none';
+  notify('QR load nahi hua. UPI button try karein.');
+});
+
+const message = 'Namaste Kaka Tea Stall,\nBill No: '+bill+
+  '\nTotal Amount: '+money.format(amount)+
+  '\nUPI ID: '+UPI_ID+
+  '\nPayment karne ke baad screenshot bhej raha/rahi hoon. Kripya payment verify karein.';
+$('whatsappLink').href = 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
+
+$('payBtn').addEventListener('click',() => {
+  if(payUri) location.href = payUri;
+});
+$('copyBtn').addEventListener('click',async() => {
+  try{
+    if(navigator.clipboard && isSecureContext){
+      await navigator.clipboard.writeText(UPI_ID);
+    }else{
+      const field = document.createElement('textarea');
+      field.value = UPI_ID;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if(!copied) throw new Error('Copy failed');
+    }
+    notify('UPI ID copy ho gayi ✓');
+  }catch(e){notify('UPI ID: '+UPI_ID);}
+});
+$('printBtn').addEventListener('click',() => window.print());
+
+// Admin switches are read on the same device/browser where they were saved.
+try{
+  if(localStorage.getItem('upiSystem') === 'false'){
+    $('qrSection').classList.add('hidden');
+    $('payBtn').classList.add('hidden');
+    $('status').textContent = '● Online UPI payment temporarily disabled';
+  }
+  if(localStorage.getItem('waSystem') === 'false') $('whatsappLink').classList.add('hidden');
+  if(localStorage.getItem('directUpi') === 'false') $('payBtn').classList.add('hidden');
+}catch(e){}
+})();
 </script>
-
 </body>
 </html>
