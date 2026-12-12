@@ -89,7 +89,7 @@ const rawAmount = params.get('amt');
 const amount = rawAmount !== null && rawAmount.trim() !== '' ? Number(rawAmount) : NaN;
 const orderType = (params.get('type') || 'Tea & Meal').trim().slice(0,80) || 'Tea & Meal';
 const $ = id => document.getElementById(id);
-const money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+const money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2});
 let payUri = '';
 let toastTimer;
 
@@ -103,12 +103,20 @@ function loadItems(){
   const encoded = params.get('items');
   if(!encoded) return [];
   try{
-    const parsed = JSON.parse(encoded);
+    let parsed;
+    if(encoded.startsWith('[')){
+      parsed = JSON.parse(encoded);
+    }else{
+      const base64 = encoded.replace(/-/g,'+').replace(/_/g,'/');
+      const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+      parsed = JSON.parse(decodeURIComponent(escape(atob(padded))));
+    }
     if(!Array.isArray(parsed)) return [];
     return parsed.slice(0,60).map(item => {
-      const name = String(item?.name ?? '').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,100);
-      const price = Number(item?.price);
-      const qty = Number(item?.qty ?? item?.quantity ?? 1);
+      const compact = Array.isArray(item);
+      const name = String(compact ? item[0] : (item?.name ?? '')).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,100);
+      const price = Number(compact ? item[1] : item?.price);
+      const qty = Number(compact ? item[2] : (item?.qty ?? item?.quantity ?? 1));
       if(!name || !Number.isFinite(price) || price < 0 || !Number.isFinite(qty) || qty <= 0) return null;
       return {name,price,qty:Math.min(Math.floor(qty),999)};
     }).filter(Boolean);
@@ -120,7 +128,7 @@ function renderItems(items){
   if(!items.length){
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = 'Item-wise details link mein nahi aaye. Bill number aur total amount verify karein.';
+    li.textContent = 'Is bill mein item details available nahi hain. Bill number aur total amount verify karein.';
     list.append(li);
     return;
   }
@@ -169,10 +177,10 @@ if(!validBill || !validAmount){
   return;
 }
 
-const upiParams = new URLSearchParams({
-  pa:UPI_ID,pn:MERCHANT_NAME,am:amount.toFixed(2),cu:'INR',tn:'Bill-'+bill
-});
-payUri = 'upi://pay?' + upiParams.toString();
+payUri = 'upi://pay?pa='+UPI_ID+
+  '&pn='+encodeURIComponent(MERCHANT_NAME)+
+  '&am='+amount.toFixed(2)+
+  '&cu=INR&tn='+encodeURIComponent('Bill-'+bill);
 $('qrCode').src = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data='+encodeURIComponent(payUri);
 $('qrCode').addEventListener('error',() => {
   $('qrCode').alt = 'QR code load nahi hua. UPI button se payment karein.';
