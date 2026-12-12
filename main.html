@@ -1,391 +1,270 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#651d09">
+<meta name="description" content="Kaka Tea Stall self order and billing page.">
 <title>Kaka Tea Stall — Self Order & Billing</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:8401875642@axl;400;500;600;700&display=swap" rel="stylesheet">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{
- margin:0;
- font-family:'Poppins',sans-serif;
- background:#fff6ed;
- color:#222;
-}
-
-/* ===== HEADER ===== */
-.top-header{
- background:linear-gradient(135deg,#3e0000,#8b0000,#d97706);
- color:white;
- padding:16px;
- text-align:center;
- font-size:20px;
- font-weight:700;
- letter-spacing:0.5px;
- box-shadow:0 6px 15px rgba(0,0,0,0.3);
- position:sticky;
- top:0;
- z-index:50;
-}
-
-/* ===== ITEM LIST ===== */
-.section{ padding:18px; }
-
-.item-card{
- background:white;
- border-radius:18px;
- padding:12px;
- margin-bottom:12px;
- box-shadow:0 5px 14px rgba(0,0,0,0.10);
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
-}
-
-.item-left{
- display:flex;
- align-items:center;
- gap:10px;
-}
-
-.item-left img{
- width:65px;
- height:65px;
- border-radius:12px;
- object-fit:cover;
- background:#eee;
-}
-
-.item-info b{ font-size:14px; font-weight:600; }
-.item-info small{ font-size:12px; color:#777; }
-
-/* ===== QTY ===== */
-.qty{ display:flex; align-items:center; gap:6px; }
-
-.qty button{
- background:#ffb300;
- border:none;
- border-radius:6px;
- width:28px;
- height:28px;
- font-weight:bold;
- font-size:15px;
- box-shadow:0 2px 6px rgba(0,0,0,0.2);
-}
-
-/* ===== CART BAR ===== */
-.cart-bar{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:linear-gradient(135deg,#3e0000,#8b0000);
- color:white;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:10px 16px;
- box-shadow:0 -4px 12px rgba(0,0,0,0.35);
- z-index:40;
-}
-
-.cart-bar button{
- background:#ffb300;
- border:none;
- padding:7px 18px;
- border-radius:25px;
- font-weight:700;
- box-shadow:0 3px 8px rgba(0,0,0,0.3);
-}
-
-/* ===== BILL ===== */
-.hidden{display:none;}
-
-.bill-wrap{ padding:20px; }
-
-.bill-card{
- background:white;
- border-radius:20px;
- padding:20px;
- box-shadow:0 6px 18px rgba(0,0,0,0.18);
- text-align:center;
-}
-
-/* ===== BILL HEADER ===== */
-.bill-logo{
- width:60px;
- height:60px;
- border-radius:14px;
- background:#ffb300;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- font-size:26px;
- font-weight:bold;
- margin-bottom:6px;
- box-shadow:0 4px 10px rgba(0,0,0,0.3);
-}
-
-.bill-title{ font-size:20px; font-weight:700; color:#7b1113; }
-.bill-sub{ font-size:12px; color:#666; margin-bottom:8px; }
-
-.line{ border-top:1px dashed #aaa; margin:10px 0; }
-
-/* ===== BILL ITEMS ===== */
-.bill-items{ font-size:13px; text-align:left; line-height:1.9; margin-top:6px; }
-
-.bill-items div{
- display:flex;
- justify-content:space-between;
- border-bottom:1px dotted #ddd;
- padding:4px 0;
-}
-
-/* ===== TOTAL ===== */
-.total{ font-size:18px; font-weight:700; margin:10px 0; }
-
-/* ===== QR ===== */
-.qr-box{
- display:inline-block;
- padding:10px;
- border:2px solid #ffb300;
- border-radius:16px;
- margin:10px 0;
-}
-
-.qr-box div{ font-size:12px; margin-bottom:6px; }
-
-/* ===== BUTTONS ===== */
-.primary-btn{
- background:linear-gradient(135deg,#ffd36a,#ffb300);
- border:none;
- padding:10px 20px;
- border-radius:30px;
- font-weight:700;
- font-size:14px;
- margin:6px;
- box-shadow:0 4px 10px rgba(0,0,0,0.25);
-}
-
-.primary-btn:active{ transform:scale(0.97); }
-
-.footer-note{
- font-size:11px;
- color:#666;
- margin-top:10px;
- line-height:1.5;
-}
+:root{--brand:#651d09;--brand2:#a94712;--gold:#ffb72b;--bg:#fff6ed;--ink:#281710;--muted:#76665e;--line:#efdfd4}
+*{box-sizing:border-box}body{margin:0;padding-bottom:82px;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,a{font:inherit}button{cursor:pointer}
+.top-header{position:sticky;top:0;z-index:50;background:linear-gradient(110deg,#2b0900,var(--brand),var(--brand2));color:#fff;padding:16px;text-align:center;font-size:19px;font-weight:700;box-shadow:0 5px 15px #0003}
+.section{width:min(100% - 28px,760px);margin:18px auto}
+.item-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #f0e4dc;border-radius:17px;padding:12px;margin-bottom:12px;box-shadow:0 5px 14px #0000000d}
+.item-left{display:flex;align-items:center;gap:11px;min-width:0}.item-left img{width:66px;height:66px;border-radius:12px;object-fit:cover;background:#eee;flex:none}
+.item-info{min-width:0}.item-info b{display:block;font-size:14px;overflow-wrap:anywhere}.item-info small{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px;flex:none}.qty button{width:31px;height:31px;border:0;border-radius:8px;background:var(--gold);font-weight:700;font-size:18px}.qty span{min-width:16px;text-align:center;font-weight:700}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(110deg,#2b0900,var(--brand));color:#fff;box-shadow:0 -4px 12px #0003}.cart-bar button,.primary-btn{border:0;border-radius:25px;background:linear-gradient(135deg,#ffd36a,#ffb300);color:#351606;padding:11px 18px;font-weight:700;box-shadow:0 3px 9px #0002}
+.hidden{display:none!important}.bill-wrap{width:min(100% - 28px,520px);margin:20px auto}.bill-card{padding:20px;border-radius:20px;background:#fff;box-shadow:0 6px 18px #0002;text-align:center}
+.bill-logo{width:60px;height:60px;margin:0 auto 7px;border-radius:15px;display:grid;place-items:center;background:#ffb300;font-size:28px}.bill-title{font-size:21px;font-weight:700;color:#7b1113}.bill-sub{font-size:12px;color:#666}.line{border-top:1px dashed #aaa;margin:13px 0}.bill-items{text-align:left;font-size:13px;line-height:1.8}.bill-items div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #ddd;padding:4px 0}.total{font-size:19px;font-weight:700;margin:12px 0}.qr-box{display:inline-block;max-width:100%;padding:11px;border:2px solid #ffb300;border-radius:16px;margin:10px 0}.qr-box div{font-size:12px;margin-bottom:7px}.qr-box img{display:block;width:min(220px,65vw);height:auto;margin:auto}.primary-btn{display:inline-block;margin:6px;text-decoration:none;font-size:13px}.footer-note{font-size:11px;color:#666;margin-top:10px;line-height:1.6}.toast{position:fixed;left:50%;bottom:90px;z-index:80;transform:translateX(-50%);background:#21140f;color:#fff;padding:11px 15px;border-radius:10px;font-size:12px;display:none;max-width:90%;text-align:center}
+@media(max-width:420px){.item-card{padding:10px}.item-left img{width:58px;height:58px}.qty{gap:6px}.qty button{width:29px;height:29px}.cart-bar{padding:10px 13px}}
+@media print{body{padding:0;background:#fff}.top-header,.cart-bar,.no-print{display:none!important}.bill-card{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
-
 <body>
+<a href="index.html" style="text-decoration:none;color:inherit"><header class="top-header">☕ Kaka Tea Stall — Self Order</header></a>
 
-<a href="index.html" style="text-decoration:none; color:white;">
-  <div class="top-header">
-    ☕ Kaka Tea Stall — Self Order
-  </div>
-</a>
+<main>
+  <section class="section" id="shop" aria-label="Menu">
+    <div id="itemList"></div>
+  </section>
 
-<!-- ===== ITEM LIST ===== -->
-<div class="section" id="shop">
-<div id="itemList"></div>
-</div>
+  <section id="billBox" class="hidden">
+    <div class="bill-wrap">
+      <div class="bill-card">
+        <div class="bill-logo">☕</div>
+        <div class="bill-title">Kaka Tea Stall</div>
+        <div class="bill-sub">Digital Payment Invoice</div>
+        <div class="line"></div>
+        <div><b>Bill No:</b> <span id="billNo"></span></div>
+        <div id="billDate" style="font-size:12px;color:#666"></div>
+        <div class="line"></div>
+        <div class="bill-items" id="billItems"></div>
+        <div class="line"></div>
+        <div class="total">Total ₹ <span id="billTotal"></span></div>
+        <div class="qr-box" id="qrSection">
+          <div>Scan & Pay using any UPI App</div>
+          <img id="qr" alt="UPI payment QR code" width="220" height="220">
+        </div>
+        <div class="line"></div>
+        <button class="primary-btn no-print" id="upiBtn" type="button">💳 Open UPI App & Pay Now</button>
+        <div class="footer-note">⚠️ Payment complete hone ke baad screenshot upload karein. Sirf UPI app khulne se payment successful confirm nahi hota.</div>
+        <a class="primary-btn no-print" href="https://forms.gle/ntDaekagEsrvXo7H7" target="_blank" rel="noopener">📤 Upload Payment Screenshot</a>
+        <button class="primary-btn no-print" id="waBtn" type="button">📤 Share Bill on WhatsApp</button>
+        <button class="primary-btn no-print" id="newOrderBtn" type="button">⬅ New Order</button>
+      </div>
+    </div>
+  </section>
+</main>
 
-<!-- ===== CART BAR ===== -->
 <div class="cart-bar" id="cartBar">
-<div>Total ₹ <span id="cartTotal">0</span></div>
-<button onclick="generateBill()">Generate Bill</button>
+  <div>Total ₹ <strong id="cartTotal">0.00</strong></div>
+  <button id="generateBtn" type="button">Generate Bill</button>
 </div>
-
-<!-- ===== BILL BOX ===== -->
-<div id="billBox" class="hidden">
- <div class="bill-wrap">
-  <div class="bill-card">
-
-    <div class="bill-logo">☕</div>
-    <div class="bill-title">Kaka Tea Stall</div>
-    <div class="bill-sub">Digital Payment Invoice</div>
-
-    <div class="line"></div>
-
-    <div><b>Bill No:</b> <span id="billNo"></span></div>
-    <div id="billDate" style="font-size:12px;color:#666;"></div>
-
-    <div class="line"></div>
-
-    <div class="bill-items" id="billItems"></div>
-
-    <div class="line"></div>
-
-    <div class="total">Total ₹ <span id="billTotal"></span></div>
-
-    <div class="qr-box" id="qrSection">
-      <div>Scan & Pay using any UPI App</div>
-      <img id="qr" width="220">
-    </div>
-
-    <div class="line"></div>
-
-    <button class="primary-btn" id="upiBtn" onclick="openUPI()">💳 Open UPI App & Pay Now</button>
-
-    <div class="footer-note">
-      ⚠️ Payment complete hone ke baad.<br>
-      Screenshot upload karna zaruri hai.
-    </div>
-
-    <a href="https://forms.gle/ntDaekagEsrvXo7H7" target="_blank">
-      <button class="primary-btn">📤 Upload Payment Screenshot</button>
-    </a>
-
-    <button class="primary-btn" id="waBtn" onclick="shareWhatsApp()">📤 Share Bill on WhatsApp</button>
-
-    <button class="primary-btn" onclick="location.reload()">⬅ New Order</button>
-
-  </div>
- </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+(() => {
+'use strict';
 
-/* ===== LOAD ITEMS ===== */
-let items = JSON.parse(localStorage.getItem("itemsDB")) || [
- {name:"Regular Chai",price:5,img:"https://i.imgur.com/Fk7V4ks.jpg"},
- {name:"Masala Chai",price:25,img:"https://i.imgur.com/0q9Z1Zm.jpg"},
- {name:"Special Chai",price:15,img:"https://i.imgur.com/7yUvePI.jpg"},
- {name:"Simple Bhojan Plate",price:60,img:"https://i.imgur.com/1JQJg9S.jpg"}
+const UPI_ID = '8401875642@axl';
+const MERCHANT_NAME = 'KakaTeaStall';
+const SCREENSHOT_FORM = 'https://forms.gle/ntDaekagEsrvXo7H7';
+const DEFAULT_ITEMS = [
+  {name:'Regular Chai',price:5,img:'https://i.imgur.com/Fk7V4ks.jpg'},
+  {name:'Masala Chai',price:25,img:'https://i.imgur.com/0q9Z1Zm.jpg'},
+  {name:'Special Chai',price:15,img:'https://i.imgur.com/7yUvePI.jpg'},
+  {name:'Simple Bhojan Plate',price:60,img:'https://i.imgur.com/1JQJg9S.jpg'}
 ];
 
-let cart = new Array(items.length).fill(0);
+const $ = id => document.getElementById(id);
+const money = new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let items = loadMenuItems();
+let cart = items.map(() => 0);
+let currentBill = '';
+let totalAmount = 0;
+let upiLink = '';
+let itemListText = '';
 
-/* ===== ADMIN TOGGLES ===== */
-let upiSystem   = localStorage.getItem("upiSystem") !== "false";
-let waSystem    = localStorage.getItem("waSystem") !== "false";
-let directUpi   = localStorage.getItem("directUpi") !== "false";
-let payPageSys  = localStorage.getItem("payPage") !== "false";
+const upiSystem = localStorage.getItem('upiSystem') !== 'false';
+const waSystem = localStorage.getItem('waSystem') !== 'false';
+const directUpi = localStorage.getItem('directUpi') !== 'false';
+const payPageSys = localStorage.getItem('payPage') !== 'false';
 
-/* ===== GLOBAL ===== */
-let upiLink="";
-let totalAmount=0;
-
-/* ===== RENDER MENU ===== */
-function renderMenu(){
- let html="";
- items.forEach((it,i)=>{
- html+=`
- <div class="item-card">
-   <div class="item-left">
-     <img src="${it.img}">
-     <div class="item-info">
-       <b>${it.name}</b><br>
-       <small>₹${it.price}</small>
-     </div>
-   </div>
-   <div class="qty">
-     <button onclick="changeQty(${i},-1)">−</button>
-     <span id="q${i}">${cart[i]}</span>
-     <button onclick="changeQty(${i},1)">+</button>
-   </div>
- </div>
- `;
- });
- itemList.innerHTML=html;
+function loadMenuItems(){
+  try {
+    const saved = JSON.parse(localStorage.getItem('itemsDB') || 'null');
+    if (!Array.isArray(saved) || !saved.length) return DEFAULT_ITEMS;
+    const clean = saved.slice(0,80).map(x => ({
+      name: String(x?.name || '').trim().slice(0,80),
+      price: Number(x?.price),
+      img: String(x?.img || '').trim()
+    })).filter(x => x.name && Number.isFinite(x.price) && x.price >= 0);
+    return clean.length ? clean : DEFAULT_ITEMS;
+  } catch(e) {
+    console.warn('Menu data could not be read; default menu is shown.',e);
+    return DEFAULT_ITEMS;
+  }
 }
-renderMenu();
 
-function changeQty(i,v){
- cart[i]+=v;
- if(cart[i]<0) cart[i]=0;
- document.getElementById("q"+i).innerText=cart[i];
- updateTotal();
+function showToast(message){
+  const el = $('toast');
+  el.textContent = message;
+  el.style.display = 'block';
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => { el.style.display = 'none'; },2600);
+}
+
+function renderMenu(){
+  const list = $('itemList');
+  list.replaceChildren();
+  items.forEach((item,index) => {
+    const card = document.createElement('article');
+    card.className = 'item-card';
+    const left = document.createElement('div');
+    left.className = 'item-left';
+    const img = document.createElement('img');
+    img.src = item.img || '';
+    img.alt = item.name;
+    img.loading = 'lazy';
+    img.onerror = () => { img.style.visibility = 'hidden'; };
+    const info = document.createElement('div');
+    info.className = 'item-info';
+    const name = document.createElement('b');
+    name.textContent = item.name;
+    const price = document.createElement('small');
+    price.textContent = '₹' + money.format(item.price);
+    info.append(name,price);
+    left.append(img,info);
+
+    const qty = document.createElement('div');
+    qty.className = 'qty';
+    const minus = document.createElement('button');
+    minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label','Decrease '+item.name);
+    minus.addEventListener('click',() => changeQty(index,-1));
+    const count = document.createElement('span');
+    count.id = 'q'+index; count.textContent = '0';
+    const plus = document.createElement('button');
+    plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label','Increase '+item.name);
+    plus.addEventListener('click',() => changeQty(index,1));
+    qty.append(minus,count,plus);
+    card.append(left,qty);
+    list.append(card);
+  });
+  updateTotal();
+}
+
+function changeQty(index,delta){
+  cart[index] = Math.max(0,Math.min(999,cart[index]+delta));
+  $('q'+index).textContent = String(cart[index]);
+  updateTotal();
 }
 
 function updateTotal(){
- let t=0;
- cart.forEach((c,i)=>{ t+=c*items[i].price; });
- cartTotal.innerText=t;
+  totalAmount = cart.reduce((sum,qty,index) => sum + qty * items[index].price,0);
+  $('cartTotal').textContent = money.format(totalAmount);
 }
 
-/* ===== GENERATE BILL ===== */
 function generateBill(){
- totalAmount = cartTotal.innerText;
- if(totalAmount==0){ alert("Please select items"); return; }
+  updateTotal();
+  if(totalAmount <= 0){ alert('Please select items'); return; }
 
- let bill="KAKA"+Date.now();
- billNo.innerText=bill;
- billTotal.innerText=totalAmount;
- billDate.innerText=new Date().toLocaleString();
+  currentBill = 'KAKA' + Date.now();
+  $('billNo').textContent = currentBill;
+  $('billTotal').textContent = money.format(totalAmount);
+  $('billDate').textContent = new Date().toLocaleString('en-IN');
 
- let listHTML="";
- let listText="";
+  const selected = [];
+  itemListText = '';
+  const billItems = $('billItems');
+  billItems.replaceChildren();
 
- cart.forEach((c,i)=>{
-  if(c>0){
-   listHTML+=`
-   <div>
-     <span>${items[i].name} × ${c}</span>
-     <span>₹${c*items[i].price}</span>
-   </div>`;
-   listText += "• "+items[i].name+" × "+c+" = ₹"+(c*items[i].price)+"\n";
-  }
- });
+  cart.forEach((qty,index) => {
+    if(qty <= 0) return;
+    const item = items[index];
+    const lineTotal = qty * item.price;
+    selected.push({name:item.name,price:item.price,qty});
+    itemListText += '• '+item.name+' × '+qty+' = ₹'+money.format(lineTotal)+'\n';
 
- billItems.innerHTML=listHTML;
+    const row = document.createElement('div');
+    const left = document.createElement('span');
+    left.textContent = item.name+' × '+qty;
+    const right = document.createElement('span');
+    right.textContent = '₹'+money.format(lineTotal);
+    row.append(left,right);
+    billItems.append(row);
+  });
 
- upiLink="upi://pay?pa=8401875642@axl&pn=KakaTeaStall&am="+totalAmount+"&cu=INR&tn=Bill-"+bill;
+  const upiParams = new URLSearchParams({
+    pa:UPI_ID,pn:MERCHANT_NAME,am:totalAmount.toFixed(2),cu:'INR',tn:'Bill-'+currentBill
+  });
+  upiLink = 'upi://pay?' + upiParams.toString();
 
- if(upiSystem){
-   qr.src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(upiLink);
- }
+  $('qrSection').classList.toggle('hidden',!upiSystem);
+  $('qr').src = upiSystem
+    ? 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data='+encodeURIComponent(upiLink)
+    : '';
+  $('upiBtn').classList.toggle('hidden',!(upiSystem && directUpi));
+  $('waBtn').classList.toggle('hidden',!waSystem);
 
- upiBtn.style.display = (directUpi && upiSystem) ? "inline-block" : "none";
- waBtn.style.display = waSystem ? "inline-block" : "none";
+  $('shop').classList.add('hidden');
+  $('cartBar').classList.add('hidden');
+  $('billBox').classList.remove('hidden');
 
- shop.classList.add("hidden");
- cartBar.classList.add("hidden");
- billBox.classList.remove("hidden");
-
- window.itemListText = listText;
+  // Keep the exact selected items for the payment page link.
+  window.currentOrderItems = selected;
 }
 
-/* ===== DIRECT UPI ===== */
 function openUPI(){
- if(upiLink!=""){ location.href=upiLink; }
+  if(upiSystem && directUpi && upiLink) window.location.href = upiLink;
+  else showToast('Direct UPI payment is currently disabled.');
 }
 
-/* ===== FINAL WHATSAPP MESSAGE WITH ADMIN CONTROL ===== */
 function shareWhatsApp(){
- let bill = billNo.innerText;
- let now  = new Date().toLocaleString();
+  if(!currentBill || !totalAmount) return;
+  const paymentURL = new URL('pay.html',window.location.href);
+  paymentURL.searchParams.set('bill',currentBill);
+  paymentURL.searchParams.set('amt',totalAmount.toFixed(2));
+  paymentURL.searchParams.set('type','Tea & Meal');
+  paymentURL.searchParams.set('items',JSON.stringify(window.currentOrderItems || []));
 
- let payNowPage =
- "https://djjeenal.github.io/Maheshpadhiyar/pay.html?bill="+bill+"&amt="+totalAmount;
+  let message =
+    '☕ *KAKA TEA STALL*\\n' +
+    '*Digital Payment Invoice*\\n\\n' +
+    '🧾 *Bill No:* '+currentBill+'\\n' +
+    '⏰ *Date & Time:* '+new Date().toLocaleString('en-IN')+'\\n\\n' +
+    '📋 *Items Ordered:*\\n'+itemListText+'\\n' +
+    '💰 *Total Amount:* ₹'+money.format(totalAmount)+'\\n\\n';
 
- let msg =
-"☕ *KAKA TEA STALL*\n"+
-"*Digital Payment Invoice*\n\n"+
-"🧾 *Bill No:* "+bill+"\n"+
-"⏰ *Date & Time:* "+now+"\n\n"+
-"📋 *Items Ordered:*\n"+window.itemListText+"\n"+
-"💰 *Total Amount:* ₹"+totalAmount+"\n\n";
+  if(directUpi) message += '📲 *Direct UPI Pay Link:*\\n'+upiLink+'\\n\\n';
+  if(payPageSys) message += '🌐 *Pay Now Page:*\\n'+paymentURL.toString()+'\\n\\n';
+  message += '📤 *Upload Screenshot:*\\n'+SCREENSHOT_FORM+'\\n\\n' +
+    '⚠️ Payment ke baad screenshot upload karna zaruri hai.';
 
- if(directUpi){
-   msg += "📲 *Direct UPI Pay Link:*\n"+upiLink+"\n\n";
- }
-
- if(payPageSys){
-   msg += "🌐 *Pay Now Page:*\n"+payNowPage+"\n\n";
- }
-
- msg +=
-"📤 *Upload Screenshot:*\nhttps://forms.gle/ntDaekagEsrvXo7H7\n\n"+
-"⚠️ Payment ke baad screenshot upload karna zaruri hai.";
-
- window.open("https://wa.me/?text="+encodeURIComponent(msg));
+  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
 }
-</script>
 
+function newOrder(){
+  cart = items.map(() => 0);
+  currentBill = ''; totalAmount = 0; upiLink = ''; itemListText = '';
+  $('billBox').classList.add('hidden');
+  $('shop').classList.remove('hidden');
+  $('cartBar').classList.remove('hidden');
+  renderMenu();
+}
+
+$('generateBtn').addEventListener('click',generateBill);
+$('upiBtn').addEventListener('click',openUPI);
+$('waBtn').addEventListener('click',shareWhatsApp);
+$('newOrderBtn').addEventListener('click',newOrder);
+
+renderMenu();
+})();
+</script>
 </body>
 </html>
