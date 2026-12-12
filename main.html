@@ -83,7 +83,7 @@ const DEFAULT_ITEMS = [
 ];
 
 const $ = id => document.getElementById(id);
-const money = new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money = new Intl.NumberFormat('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
 let items = loadMenuItems();
 let cart = items.map(() => 0);
 let currentBill = '';
@@ -132,7 +132,7 @@ function renderMenu(){
     img.src = item.img || '';
     img.alt = item.name;
     img.loading = 'lazy';
-    img.onerror = () => { img.style.visibility = 'hidden'; };
+    img.onerror = () => { img.style.display = 'none'; };
     const info = document.createElement('div');
     info.className = 'item-info';
     const name = document.createElement('b');
@@ -170,6 +170,12 @@ function updateTotal(){
   $('cartTotal').textContent = money.format(totalAmount);
 }
 
+function encodeOrderItems(selected){
+  const compact = selected.map(item => [item.name,item.price,item.qty]);
+  const bytes = unescape(encodeURIComponent(JSON.stringify(compact)));
+  return btoa(bytes).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+}
+
 function generateBill(){
   updateTotal();
   if(totalAmount <= 0){ alert('Please select items'); return; }
@@ -200,10 +206,10 @@ function generateBill(){
     billItems.append(row);
   });
 
-  const upiParams = new URLSearchParams({
-    pa:UPI_ID,pn:MERCHANT_NAME,am:totalAmount.toFixed(2),cu:'INR',tn:'Bill-'+currentBill
-  });
-  upiLink = 'upi://pay?' + upiParams.toString();
+  upiLink = 'upi://pay?pa='+UPI_ID+
+    '&pn='+encodeURIComponent(MERCHANT_NAME)+
+    '&am='+Number(totalAmount).toFixed(2)+
+    '&cu=INR&tn='+encodeURIComponent('Bill-'+currentBill);
 
   $('qrSection').classList.toggle('hidden',!upiSystem);
   $('qr').src = upiSystem
@@ -227,24 +233,26 @@ function openUPI(){
 
 function shareWhatsApp(){
   if(!currentBill || !totalAmount) return;
-  const paymentURL = new URL('pay.html',window.location.href);
+
+  const paymentURL = new URL('pay.html',document.baseURI);
   paymentURL.searchParams.set('bill',currentBill);
   paymentURL.searchParams.set('amt',totalAmount.toFixed(2));
-  paymentURL.searchParams.set('type','Tea & Meal');
-  paymentURL.searchParams.set('items',JSON.stringify(window.currentOrderItems || []));
+  paymentURL.searchParams.set('items',encodeOrderItems(window.currentOrderItems || []));
 
+  const dateText = new Date().toLocaleString('en-IN');
   let message =
-    '☕ *KAKA TEA STALL*\\n' +
-    '*Digital Payment Invoice*\\n\\n' +
-    '🧾 *Bill No:* '+currentBill+'\\n' +
-    '⏰ *Date & Time:* '+new Date().toLocaleString('en-IN')+'\\n\\n' +
-    '📋 *Items Ordered:*\\n'+itemListText+'\\n' +
-    '💰 *Total Amount:* ₹'+money.format(totalAmount)+'\\n\\n';
+    '☕ *KAKA TEA STALL*\n' +
+    '*Digital Payment Invoice*\n\n' +
+    '🧾 *Bill No:* '+currentBill+'\n' +
+    '📅 *Date:* '+dateText+'\n\n' +
+    '*ORDER DETAILS*\n' + itemListText + '\n' +
+    '💰 *TOTAL: ₹'+money.format(totalAmount)+'*\n\n';
 
-  if(directUpi) message += '📲 *Direct UPI Pay Link:*\\n'+upiLink+'\\n\\n';
-  if(payPageSys) message += '🌐 *Pay Now Page:*\\n'+paymentURL.toString()+'\\n\\n';
-  message += '📤 *Upload Screenshot:*\\n'+SCREENSHOT_FORM+'\\n\\n' +
-    '⚠️ Payment ke baad screenshot upload karna zaruri hai.';
+  if(directUpi) message += '📲 *UPI ID:* '+UPI_ID+'\n';
+  if(payPageSys) message += '🌐 *PAY SECURELY HERE:*\n'+paymentURL.toString()+'\n\n';
+  message +=
+    '📤 *Payment ke baad screenshot upload karein:*\n'+SCREENSHOT_FORM+'\n\n' +
+    'धन्यवाद! 🙏\n*Kaka Tea Stall*';
 
   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
 }
